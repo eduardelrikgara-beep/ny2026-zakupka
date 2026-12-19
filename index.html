@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5, user-scalable=yes, interactive-widget=resizes-content">
+<title>Новогодняя закупка 2027 · 5 человек</title>
+<style>
+  :root{
+    --pine:#1b3a2f; --pine2:#245340; --fir:#0f2a1f;
+    --red:#b23a2e; --red2:#8f2a1f;
+    --gold:#e8c87a; --gold2:#f4d98a;
+    --snow:#f6f4ec; --ink:#2c2418;
+    --card:#163028cc; --line:#3a6b52;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Segoe UI","Trebuchet MS",system-ui,sans-serif;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(216,160,60,.18), transparent 60%),
+      radial-gradient(900px 500px at 0% 0%, rgba(178,58,46,.14), transparent 55%),
+      linear-gradient(160deg, var(--fir) 0%, var(--pine) 55%, var(--pine2) 100%);
+    color:var(--snow);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  /* snow */
+  .snow{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+  .snow span{position:absolute;top:-12px;animation:fall linear infinite}
+  @keyframes fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(360deg)}}
+  .wrap{position:relative;z-index:1;max-width:960px;width:100%;margin:0 auto;padding:26px 14px 64px}
+
+  header{text-align:center;padding:14px 0 4px}
+  .eyes{font-size:13px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;opacity:.85}
+  h1{
+    font-size:clamp(24px,7.5vw,46px);font-weight:800;letter-spacing:.5px;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    margin:4px 0 2px;
+  }
+  .sub{color:#cfe4d6;font-size:14px;opacity:.9;line-height:1.4;padding:0 6px}
+  .meta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:#b8d4c4}
+  .meta b{color:var(--gold2)}
+
+  .budget{
+    margin:18px auto;max-width:100%;width:100%;background:rgba(12,26,20,.55);
+    border:1px solid var(--line);border-radius:14px;padding:14px 16px;backdrop-filter:blur(4px);
+  }
+  .budget .row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;gap:8px;flex-wrap:wrap}
+  .budget .row.total{font-weight:800;font-size:16px;border-top:1px solid var(--line);margin-top:8px;padding-top:10px;color:var(--gold2)}
+  .bar{height:12px;background:rgba(0,0,0,.35);border-radius:7px;overflow:hidden;margin-top:8px}
+  .bar>i{display:block;height:100%;width:98%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:7px;box-shadow:0 0 12px rgba(232,200,122,.5)}
+
+  nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:14px 0 20px;max-width:100%;padding:0 4px}
+  nav a{
+    font-size:12px;padding:6px 10px;border-radius:999px;text-decoration:none;
+    background:rgba(255,255,255,.08);border:1px solid var(--line);color:#d9e8df;transition:.2s;
+    white-space:normal;text-align:center;line-height:1.3;touch-action:manipulation;
+  }
+  nav a:hover{background:rgba(232,200,122,.22);border-color:var(--gold);color:#fff}
+
+  section{margin:20px 0}
+  .sec-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--line);flex-wrap:wrap}
+  .sec-head .ico{font-size:22px}
+  .sec-head h2{font-size:18px;letter-spacing:.4px;color:var(--gold2)}
+  .sec-head .tag{margin-left:auto;font-size:11px;background:rgba(0,0,0,.3);padding:2px 9px;border-radius:999px;color:var(--gold)}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:10px}
+  .cards.two{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
+  .card{
+    background:linear-gradient(180deg,rgba(22,48,40,.9),rgba(15,40,31,.92));
+    border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+    backdrop-filter:blur(3px);
+  }
+  .card h3{font-size:14px;color:var(--gold);letter-spacing:.3px;margin-bottom:6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+  .card h3 .n{color:#9fc4b0;font-weight:600;font-size:12px}
+  ul{list-style:none}
+  li{
+    display:flex;justify-content:space-between;gap:6px;font-size:13px;
+    padding:3px 0;border-bottom:1px dashed rgba(58,107,82,.5);
+    line-height:1.35;flex-wrap:wrap;
+  }
+  li:last-child{border-bottom:none}
+  li .q{color:#b8d4c4;font-size:12px;white-space:nowrap;margin-left:auto}
+  li .p{color:var(--gold2);font-size:12px;white-space:nowrap;margin-left:4px}
+  .subtotal{font-size:12px;color:var(--gold2);font-weight:700;text-align:right;margin-top:6px;padding-top:5px;border-top:1px solid var(--line)}
+
+  .check{list-style:none}
+  .check li{display:flex;align-items:flex-start;gap:8px}
+  .check li::before{
+    content:"☐";font-size:15px;color:var(--gold);min-width:17px;margin-top:1px;
+  }
+
+  .note{
+    margin-top:22px;background:rgba(12,26,20,.5);border:1px dashed var(--gold);
+    border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.5;color:#e3eede;
+  }
+  .note b{color:var(--gold2)}
+  .footer{text-align:center;margin-top:26px;font-size:12px;color:#93b3a3;opacity:.75;padding:0 10px;line-height:1.5}
+
+  @media (hover:none),(pointer:coarse){
+    .snow span{animation-duration:14s}
+  }
+  @media print{
+    body{background:#fff;color:#111}
+    .snow{display:none}
+    .card, .budget, .note{background:#fff;border-color:#999;backdrop-filter:none}
+    li .p, .subtotal{color:#666}
+  }
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyes">🎄 С наступающим 2027 🎄</div>
+    <h1>Новогодняя закупка</h1>
+    <div class="sub">Оливье · Крабовый · Курица с ананасом · Селёдка под шубой · Горячее с картошкой и грибами</div>
+    <div class="meta">
+      <span>👥 <b>5 человек</b></span>
+      <span>⏳ стол на 2–3 дня</span>
+      <span>⚖ запас ×2</span>
+    </div>
+  </header>
+
+  <div class="budget">
+    <div class="row"><span>Продукты</span><span>≈ 12 400 ₽</span></div>
+    <div class="row"><span>Добавки (рулетики, канапе, закуски, сладкое)</span><span>≈ 1 700 ₽</span></div>
+    <div class="row"><span>Добивка (игристое, вино, икра, нарезка)</span><span>≈ 6 800 ₽</span></div>
+    <div class="row"><span>Напитки (соки, минералка)</span><span>≈ 1 650 ₽</span></div>
+    <div class="row"><span>Алкоголь базовый (ром ×2 · мартини · балтика)</span><span>≈ 4 900 ₽</span></div>
+    <div class="row total"><span>Итого ≈ 27 450 ₽</span><span>лимит 25 000 ₽ · Москва</span></div>
+    <div class="bar"><i></i></div>
+  </div>
+
+  <nav>
+    <a href="#pyaterochka">Пятёрочка</a>
+    <a href="#vinlab">ВинЛаб</a>
+    <a href="#na-stole">Что на столе</a>
+    <a href="#deti">Сладкое</a>
+    <a href="#utro">Утро 1-го</a>
+  </nav>
+
+  <!-- ================= ПЯТЁРОЧКА ================= -->
+  <section id="pyaterochka">
+    <div class="sec-head"><span class="ico">🛒</span><h2>Пятёрочка</h2><span class="tag">продукты</span></div>
+    <div class="cards">
+
+      <div class="card"><h3>Овощи / фрукты <span class="n">🟦 развес</span></h3>
+        <ul>
+          <li><span>Картофель</span><span class="q">7 кг</span></li>
+          <li><span>Морковь</span><span class="q">1,5 кг</span></li>
+          <li><span>Свёкла</span><span class="q">2,5 кг</span></li>
+          <li><span>Лук репчатый</span><span class="q">1 кг</span></li>
+          <li><span>Шампиньоны</span><span class="q">1,5 кг</span></li>
+          <li><span>Чеснок</span><span class="q">6 головок</span></li>
+          <li><span>Огурцы свежие</span><span class="q">6 шт.</span></li>
+        </ul>
+      </div>
+
+      <div class="card"><h3>Фрукты на стол <span class="n">🍊</span></h3>
+        <ul>
+          <li><span>Мандарины</span><span class="q">3 кг</span></li>
+          <li><span>Киви</span><span class="q">4 шт.</span></li>
+          <li><span>Бананы</span><span class="q">6 шт.</span></li>
+          <li><span>Виноград</span><span class="q">1 кг</span></li>
+          <li><span>Лимон</span><span class="q">3 шт.</span></li>
+          <li><span>Апельсин</span><span class="q">1 шт.</span></li>
+          <li><span>Зелень (укроп/петрушка)</span><span class="q">3 пучка</span></li>
+        </ul>
+      </div>
+
+      <div class="card"><h3>Консервация <span class="n">🥫</span></h3>
+        <ul>
+          <li><span>Горошек</span><span class="q">4 банки</span></li>
+          <li><span>Кукуруза</span><span class="q">4 банки</span></li>
+          <li><span>Огурцы маринованные</span><span class="q">3 банки</span></li>
+          <li><span>Ананас консерв.</span><span class="q">3 банки</span></li>
+          <li><span>Оливки/маслины</span><span class="q">2 банки</span></li>
+        </ul>
+      </div>
+
+      <div class="card"><h3>Молочное / яйца <span class="n">🥚</span></h3>
+        <ul>
+          <li><span>Яйца</span><span class="q">6 дес.</span></li>
+          <li><span>Сыр твёрдый</span><span class="q">1,2 кг</span></li>
+          <li><span>Камамбер / с плесенью</span><span class="q">150 г</span></li>
+          <li><span>Масло сливочное</span><span class="q">400 г</span></li>
+          <li><span>Сметана</span><span class="q">400 г</span></li>
+          <li><span>Майонез</span><span class="q">2 × 900 г</span></li>
+          <li><span>Мороженое</span><span class="q">3 шт.</span></li>
+        </ul>
+      </div>
+
+      <div class="card"><h3>Мясо / рыба <span class="n">🥩</span></h3>
+        <ul>
+          <li><span>Куриное филе</span><span class="q">2,5 кг</span></li>
+          <li><span>Докторская колбаса</span><span class="q">1,5 кг</span></li>
+          <li><span>Нарезка мясная (карбонад)</span><span class="q">300 г</span></li>
+          <li><span>Сельдь солёная</span><span class="q">4 шт.</span></li>
+          <li><span>Форель слабосол.</span><span class="q">400 г</span></li>
+          <li><span>Красная икра</span><span class="q">90 г</span></li>
+          <li><span>Наггетсы куриные</span><span class="q">300 г</span></li>
+        </ul>
+      </div>
+
+      <div class="card"><h3>Бакалея / хлеб <span class="n">🍞</span></h3>
+        <ul>
+          <li><span>Рис</span><span class="q">600 г</span></li>
+          <li><span>Хлеб чёрный</span><span class="q">2 буханки</span></li>
+          <li><span>Багет</span><span class="q">3 шт.</span></li>
+          <li><span>Хлеб тостовый белый</span><span class="q">2 уп.</span></li>
+          <li><span>Тарталетки</span><span class="q">1 уп.</span></li>
+          <li><span>Шпажки</span><span class="q">1 уп.</span></li>
+          <li><span>Чипсы/начос + сухарики</span><span class="q">к пиву</span></li>
+        </ul>
+      </div>
+
+      <div class="card"><h3>Сладкое <span class="n">🍰</span></h3>
+        <ul>
+          <li><span>Торт</span><span class="q">1 шт.</span></li>
+          <li><span>Пирожные</span><span class="q">6 шт.</span></li>
+          <li><span>Конфеты ассорти</span><span class="q">1 кг</span></li>
+          <li><span>Шоколад</span><span class="q">2 плитки</span></li>
+          <li><span>Имбирные пряники</span><span class="q">1 уп.</span></li>
+          <li><span>Мёд</span><span class="q">200 г</span></li>
+          <li><span>Орехи грецкие</span><span class="q">200 г</span></li>
+        </ul>
+      </div>
+
+      <div class="card"><h3>Соусы / прочее <span class="n">🥫</span></h3>
+        <ul>
+          <li><span>Кетчуп</span><span class="q">1</span></li>
+          <li><span>Соевый соус</span><span class="q">1</span></li>
+          <li><span>Горчица · хрен</span><span class="q">по 1</span></li>
+          <li><span>Масло растительное</span><span class="q">1 бут.</span></li>
+          <li><span>Сок (в т.ч. виноградный 1 л на глинтвейн)</span><span class="q">3 уп.</span></li>
+          <li><span>Минералка</span><span class="q">4 бут.</span></li>
+          <li><span>Корица + гвоздика</span><span class="q">1 пак.</span></li>
+          <li><span>Какао / чай</span><span class="q">1 уп.</span></li>
+        </ul>
+      </div>
+
+      <div class="card"><h3>Газировка <span class="n">🥤 ровно 10</span></h3>
+        <ul>
+          <li><span>Газировка 2 л</span><span class="q">10 бутылок</span></li>
+        </ul>
+        <div class="subtotal">нельзя больше — ровно как просил</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ВИНЛАБ ================= -->
+  <section id="vinlab">
+    <div class="sec-head"><span class="ico">🍾</span><h2>ВинЛаб</h2><span class="tag">алкоголь</span></div>
+    <div class="cards">
+      <div class="card"><h3>Крепкое / тост <span class="n">🥃</span></h3>
+        <ul>
+          <li><span>Ром Гран Аньехо Дарк 0,7</span><span class="q">2 шт.</span></li>
+          <li><span>Мартини Бьянко</span><span class="q">1 л</span></li>
+          <li><span>Игристое / шампанское</span><span class="q">1 бут.</span></li>
+          <li><span>Вино красное сухое</span><span class="q">1 бут.</span></li>
+        </ul>
+      </div>
+      <div class="card"><h3>Пиво <span class="n">🍺</span></h3>
+        <ul>
+          <li><span>Балтика 3 (банки)</span><span class="q">6 шт.</span></li>
+          <li><span>Второе: нефильтрованное / жигулёвское</span><span class="q">6 банок</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= НА СТОЛЕ ================= -->
+  <section id="na-stole">
+    <div class="sec-head"><span class="ico">🍽️</span><h2>Что на столе</h2><span class="tag">из этих продуктов</span></div>
+    <div class="cards two">
+      <div class="card"><h3>Салаты <span class="n">×2 запас</span></h3>
+        <ul class="check">
+          <li><span>Оливье</span></li>
+          <li><span>Крабовый (палочки + кукуруза)</span></li>
+          <li><span>Курица с ананасом</span></li>
+          <li><span>Селёдка под шубой</span></li>
+        </ul>
+      </div>
+      <div class="card"><h3>Горячее <span class="n">🔥</span></h3>
+        <ul class="check">
+          <li><span>Картошка с грибами и курицей</span></li>
+          <li><span>Куриные рулетики с сыром и чесноком</span></li>
+          <li><span>Наггетсы</span></li>
+        </ul>
+      </div>
+      <div class="card"><h3>Закуски <span class="n">🥟</span></h3>
+        <ul class="check">
+          <li><span>Намазка сыр-чеснок — в багетах и на канапе со шпажками</span></li>
+          <li><span>Бутерброды с красной рыбой (форель)</span></li>
+          <li><span>Бутерброды с икрой на тостах с маслом</span></li>
+          <li><span>Тарталетки с курицей и ананасом</span></li>
+          <li><span>Нарезка мясная + сырная тарелка (камамбер + твёрдый)</span></li>
+          <li><span>Оливки к мартини</span></li>
+        </ul>
+      </div>
+      <div class="card"><h3>Сладкое / фрукты <span class="n">🍬</span></h3>
+        <ul class="check">
+          <li><span>Торт · пирожные · мороженое</span></li>
+          <li><span>Конфеты · шоколад · пряники · мёд к чаю</span></li>
+          <li><span>Фруктовая тарелка: мандарины, киви, бананы, виноград</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= СЛАДКОЕ ================= -->
+  <section id="deti">
+    <div class="sec-head"><span class="ico">🍰</span><h2>Сладкое и перекус</h2><span class="n">5 человек</span></div>
+    <div class="cards">
+      <div class="card"><h3>Пить <span class="n">🥤</span></h3>
+        <ul class="check">
+          <li><span>Глинтвейн безалкогольный (сок виноградный + корица + гвоздика + апельсин)</span></li>
+          <li><span>Сок · какао утром</span></li>
+          <li><span>Газировка из общих 10 бутылок</span></li>
+        </ul>
+      </div>
+      <div class="card"><h3>Есть <span class="n">🍗</span></h3>
+        <ul class="check">
+          <li><span>Наггетсы — своё горячее</span></li>
+          <li><span>Пирожные — отдельный десерт, не торт</span></li>
+          <li><span>Фруктовая тарелка (мандарины, киви, бананы, виноград)</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= УТРО ================= -->
+  <section id="utro">
+    <div class="sec-head"><span class="ico">☀️</span><h2>Утро 1 января</h2><span class="tag">уже заложено</span></div>
+    <div class="cards">
+      <div class="card">
+        <ul class="check">
+          <li><span>Глазунья (яйца — 1 дес. отдельно)</span></li>
+          <li><span>Какао / чай</span></li>
+          <li><span>Мёд к блинам / оладьям / тостам</span></li>
+          <li><span>Орехи и остаток нарезки — на доедание салатов</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="note">
+    <b>Резерв на кассе ≈ 500 ₽</b> — не трогаю намеренно: развес (картофель, грибы, филе), вес яиц к 31-му и пакет уводят итог в плюс-минус. Игристое открываем на бой курантов, вино — под картошку с грибами, пиво с чипсами — к «Балтике», камамбер — под мартини.
+    <br><br>Цены — Москва, декабрь 2025, верхняя граница (Пятёрочка: картофель мытый ~49 ₽/кг, яйца С0 ~159 ₽/дес., майонез оливковый ~134 ₽; ВинЛаб по карте). Точные — в приложении перед кассой, в декабре −20% на ром по карте и скидки на яйца/майонез. Итог по Москве выходит ~27 450 ₽ — над лимитом 25к: режь добивку (икра 90 г → 1 бут. вина убрать, чипсы не брать) — вернёт ~1 200 ₽, останется ~1 200 ₽ резерва.
+  </div>
+
+  <div class="footer">🎅 Составлено под стол: 4 салата · 2 горячих · закуски · сладкое · перекус · утро 1-го — и ровно 10 бутылок газировки по 2 л.</div>
+</div>
+
+<script>
+const c=document.getElementById("snow");
+for(let i=0;i<46;i++){
+  const s=document.createElement("span");
+  s.textContent="❄";
+  s.style.left=Math.random()*100+"vw";
+  s.style.fontSize=(8+Math.random()*18)+"px";
+  s.style.opacity=(.25+Math.random()*.6);
+  s.style.animationDuration=(7+Math.random()*14)+"s";
+  s.style.animationDelay=(Math.random()*9)+"s";
+  c.appendChild(s);
+}
+</script>
+</body>
+</html>
