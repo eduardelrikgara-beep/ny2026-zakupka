@@ -1,373 +1,283 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5, user-scalable=yes, interactive-widget=resizes-content">
-<title>Новогодняя закупка 2027 · 5 человек</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогодняя закупка · 2027</title>
 <style>
-  :root{
-    --pine:#1b3a2f; --pine2:#245340; --fir:#0f2a1f;
-    --red:#b23a2e; --red2:#8f2a1f;
-    --gold:#e8c87a; --gold2:#f4d98a;
-    --snow:#f6f4ec; --ink:#2c2418;
-    --card:#163028cc; --line:#3a6b52;
+  :root {
+    --ink: #20332e;
+    --muted: #6e7b74;
+    --green: #1d5748;
+    --green-soft: #eaf2ed;
+    --red: #a94855;
+    --gold: #b98a43;
+    --paper: #f5f3ee;
+    --line: #e6e4dd;
+    --white: #fffefa;
+    --shadow: 0 10px 28px rgba(32,51,46,.07);
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  body{
-    font-family:"Segoe UI","Trebuchet MS",system-ui,sans-serif;
-    background:
-      radial-gradient(1200px 600px at 80% -10%, rgba(216,160,60,.18), transparent 60%),
-      radial-gradient(900px 500px at 0% 0%, rgba(178,58,46,.14), transparent 55%),
-      linear-gradient(160deg, var(--fir) 0%, var(--pine) 55%, var(--pine2) 100%);
-    color:var(--snow);
-    min-height:100vh;
-    overflow-x:hidden;
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   }
-  /* snow */
-  .snow{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
-  .snow span{position:absolute;top:-12px;animation:fall linear infinite}
-  @keyframes fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(110vh) rotate(360deg)}}
-  .wrap{position:relative;z-index:1;max-width:960px;width:100%;margin:0 auto;padding:26px 14px 64px}
-
-  header{text-align:center;padding:14px 0 4px}
-  .eyes{font-size:13px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;opacity:.85}
-  h1{
-    font-size:clamp(24px,7.5vw,46px);font-weight:800;letter-spacing:.5px;
-    background:linear-gradient(180deg,var(--gold2),var(--gold));
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-    margin:4px 0 2px;
+  .wrap { max-width: 1050px; margin: 0 auto; padding: 30px 22px 56px; }
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 36px 30px;
+    border-radius: 24px;
+    color: #fffefa;
+    background: linear-gradient(125deg, #173c34 0%, #235d4c 64%, #38745b 100%);
+    box-shadow: 0 16px 36px rgba(28,72,58,.16);
   }
-  .sub{color:#cfe4d6;font-size:14px;opacity:.9;line-height:1.4;padding:0 6px}
-  .meta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:#b8d4c4}
-  .meta b{color:var(--gold2)}
-
-  .budget{
-    margin:18px auto;max-width:100%;width:100%;background:rgba(12,26,20,.55);
-    border:1px solid var(--line);border-radius:14px;padding:14px 16px;backdrop-filter:blur(4px);
+  .hero:after {
+    content: "✦";
+    position: absolute;
+    right: 34px;
+    top: -20px;
+    color: rgba(255,255,255,.11);
+    font-size: 190px;
+    line-height: 1;
+    transform: rotate(12deg);
   }
-  .budget .row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;gap:8px;flex-wrap:wrap}
-  .budget .row.total{font-weight:800;font-size:16px;border-top:1px solid var(--line);margin-top:8px;padding-top:10px;color:var(--gold2)}
-  .bar{height:12px;background:rgba(0,0,0,.35);border-radius:7px;overflow:hidden;margin-top:8px}
-  .bar>i{display:block;height:100%;width:98%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:7px;box-shadow:0 0 12px rgba(232,200,122,.5)}
-
-  nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:14px 0 20px;max-width:100%;padding:0 4px}
-  nav a{
-    font-size:12px;padding:6px 10px;border-radius:999px;text-decoration:none;
-    background:rgba(255,255,255,.08);border:1px solid var(--line);color:#d9e8df;transition:.2s;
-    white-space:normal;text-align:center;line-height:1.3;touch-action:manipulation;
+  .eyebrow { position: relative; z-index: 1; color: #d9c18d; font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+  h1 { position: relative; z-index: 1; margin: 9px 0 5px; font: 700 clamp(30px, 5vw, 48px)/1.05 Georgia, "Times New Roman", serif; letter-spacing: -.025em; }
+  .hero p { position: relative; z-index: 1; max-width: 650px; margin: 12px 0 0; color: rgba(255,255,255,.86); font-size: 15px; }
+  .hero .pill { position: relative; z-index: 1; display: inline-block; margin-top: 18px; padding: 7px 12px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: rgba(255,255,255,.08); color: #fff; font-size: 12px; }
+  .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 22px; }
+  .stat { min-height: 92px; padding: 15px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); box-shadow: var(--shadow); }
+  .stat .label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .stat strong { display: block; color: var(--green); font: 700 21px/1.15 Georgia, "Times New Roman", serif; }
+  .stat.primary { border-color: #cddfd4; background: var(--green-soft); }
+  .stat.optional strong { color: var(--red); }
+  .notice { margin: 0 0 24px; padding: 13px 16px; border-left: 4px solid var(--gold); border-radius: 10px; background: #fff9e9; color: #64553b; font-size: 13px; }
+  .store-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 28px 2px 12px; }
+  .store-head h2 { margin: 0; color: var(--green); font: 700 25px/1.1 Georgia, "Times New Roman", serif; }
+  .store-head p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+  .store-tag { flex: 0 0 auto; padding: 7px 11px; border-radius: 999px; background: var(--green-soft); color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; align-items: start; }
+  .category { min-width: 0; padding: 17px 18px 12px; border: 1px solid var(--line); border-radius: 17px; background: var(--white); box-shadow: var(--shadow); break-inside: avoid; }
+  .category.full { grid-column: 1 / -1; }
+  .category-head { display: flex; align-items: start; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .category h3 { margin: 0; font-size: 15px; line-height: 1.25; }
+  .category-head .sub { flex: 0 0 auto; color: var(--green); font-size: 12px; font-weight: 800; text-align: right; }
+  .category-head .sub small { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; font-weight: 600; }
+  .item { display: grid; grid-template-columns: 18px minmax(0,1fr) auto; align-items: start; gap: 9px; padding: 9px 0; border-bottom: 1px solid #efeee9; cursor: pointer; }
+  .item:last-of-type { border-bottom: 0; }
+  .item input { width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--green); cursor: pointer; }
+  .item-main { min-width: 0; }
+  .item-main strong { display: block; color: #263b34; font-size: 13px; font-weight: 700; line-height: 1.27; }
+  .item-main small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.3; }
+  .price { padding-left: 6px; color: #253e35; font-size: 12px; font-weight: 800; white-space: nowrap; }
+  .sumline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 9px 0 0; padding-top: 9px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+  .sumline strong { color: var(--green); font-size: 13px; }
+  .wine-card { border-color: #ead5d6; }
+  .wine-card .category-head h3 { color: #8d3b47; }
+  .wine-card .category-head .sub { color: #8d3b47; }
+  .wine-card .item input { accent-color: var(--red); }
+  .wine-card .sumline strong { color: #8d3b47; }
+  .wine-intro { margin: 11px 0 2px; color: var(--muted); font-size: 11px; }
+  .wine-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 22px; }
+  .optional-card { border: 1px dashed #d7a6aa; background: #fffafb; }
+  .optional-card .category-head h3, .optional-card .category-head .sub { color: var(--red); }
+  .optional-card .item input { accent-color: var(--red); }
+  .optional-card .sumline strong { color: var(--red); }
+  .extra { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 11px; margin-top: 14px; }
+  .extra-box { padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: #f0efe9; }
+  .extra-box h3 { margin: 0 0 7px; color: var(--ink); font-size: 12px; }
+  .extra-box p { margin: 5px 0; color: var(--muted); font-size: 11px; }
+  .foot { margin-top: 22px; padding-top: 14px; border-top: 1px solid #d9d7d0; color: #758079; font-size: 10px; line-height: 1.5; }
+  .foot strong { color: #516159; }
+  @media (max-width: 720px) {
+    .wrap { padding: 16px 12px 32px; }
+    .hero { padding: 25px 22px; border-radius: 18px; }
+    .hero:after { right: 3px; font-size: 135px; }
+    .summary { grid-template-columns: repeat(2,1fr); gap: 8px; }
+    .stat { min-height: 78px; padding: 12px; }
+    .stat strong { font-size: 18px; }
+    .grid, .wine-grid, .extra { grid-template-columns: 1fr; }
+    .category.full { grid-column: auto; }
+    .store-head { align-items: start; }
+    .store-head h2 { font-size: 22px; }
   }
-  nav a:hover{background:rgba(232,200,122,.22);border-color:var(--gold);color:#fff}
-
-  section{margin:20px 0}
-  .sec-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid var(--line);flex-wrap:wrap}
-  .sec-head .ico{font-size:22px}
-  .sec-head h2{font-size:18px;letter-spacing:.4px;color:var(--gold2)}
-  .sec-head .tag{margin-left:auto;font-size:11px;background:rgba(0,0,0,.3);padding:2px 9px;border-radius:999px;color:var(--gold)}
-
-  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:10px}
-  .cards.two{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
-  .card{
-    background:linear-gradient(180deg,rgba(22,48,40,.9),rgba(15,40,31,.92));
-    border:1px solid var(--line);border-radius:12px;padding:12px 14px;
-    backdrop-filter:blur(3px);
-  }
-  .card h3{font-size:14px;color:var(--gold);letter-spacing:.3px;margin-bottom:6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
-  .card h3 .n{color:#9fc4b0;font-weight:600;font-size:12px}
-  ul{list-style:none}
-  li{
-    display:flex;justify-content:space-between;gap:6px;font-size:13px;
-    padding:3px 0;border-bottom:1px dashed rgba(58,107,82,.5);
-    line-height:1.35;flex-wrap:wrap;
-  }
-  li:last-child{border-bottom:none}
-  li .q{color:#b8d4c4;font-size:12px;white-space:nowrap;margin-left:auto}
-  li .p{color:var(--gold2);font-size:12px;white-space:nowrap;margin-left:4px}
-  .subtotal{font-size:12px;color:var(--gold2);font-weight:700;text-align:right;margin-top:6px;padding-top:5px;border-top:1px solid var(--line)}
-
-  .check{list-style:none}
-  .check li{display:flex;align-items:flex-start;gap:8px}
-  .check li::before{
-    content:"☐";font-size:15px;color:var(--gold);min-width:17px;margin-top:1px;
-  }
-
-  .note{
-    margin-top:22px;background:rgba(12,26,20,.5);border:1px dashed var(--gold);
-    border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.5;color:#e3eede;
-  }
-  .note b{color:var(--gold2)}
-  .footer{text-align:center;margin-top:26px;font-size:12px;color:#93b3a3;opacity:.75;padding:0 10px;line-height:1.5}
-
-  @media (hover:none),(pointer:coarse){
-    .snow span{animation-duration:14s}
-  }
-  @media print{
-    body{background:#fff;color:#111}
-    .snow{display:none}
-    .card, .budget, .note{background:#fff;border-color:#999;backdrop-filter:none}
-    li .p, .subtotal{color:#666}
+  @media print {
+    @page { size: A4; margin: 12mm; }
+    body { background: #fff; font-size: 9pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .wrap { max-width: none; padding: 0; }
+    .hero { padding: 19px 23px; border-radius: 12px; box-shadow: none; }
+    .hero:after { font-size: 120px; right: 18px; }
+    h1 { font-size: 30px; }
+    .hero p { font-size: 10px; margin-top: 7px; }
+    .hero .pill { margin-top: 10px; padding: 5px 9px; font-size: 9px; }
+    .summary { gap: 7px; margin: 10px 0 12px; }
+    .stat { min-height: 62px; padding: 9px 10px; border-radius: 9px; box-shadow: none; }
+    .stat .label { font-size: 8px; margin-bottom: 3px; }
+    .stat strong { font-size: 15px; }
+    .notice { margin-bottom: 13px; padding: 8px 10px; font-size: 9px; }
+    .store-head { margin: 17px 1px 8px; }
+    .store-head h2 { font-size: 19px; }
+    .store-head p { font-size: 9px; }
+    .store-tag { padding: 5px 8px; font-size: 8px; }
+    .grid { gap: 8px; }
+    .category { padding: 10px 11px 8px; border-radius: 9px; box-shadow: none; }
+    .category-head { padding-bottom: 6px; }
+    .category h3 { font-size: 10px; }
+    .category-head .sub { font-size: 9px; }
+    .category-head .sub small { font-size: 7px; }
+    .item { grid-template-columns: 13px minmax(0,1fr) auto; gap: 5px; padding: 5px 0; }
+    .item input { width: 11px; height: 11px; }
+    .item-main strong { font-size: 8.5px; }
+    .item-main small { font-size: 7.2px; margin-top: 1px; }
+    .price { font-size: 8px; }
+    .sumline { margin-top: 5px; padding-top: 5px; font-size: 8px; }
+    .sumline strong { font-size: 9px; }
+    .wine-grid { gap: 0 12px; }
+    .wine-intro { font-size: 8px; margin-top: 7px; }
+    .extra { gap: 7px; margin-top: 9px; }
+    .extra-box { padding: 9px 10px; border-radius: 8px; }
+    .extra-box h3 { font-size: 9px; margin-bottom: 4px; }
+    .extra-box p { font-size: 8px; margin: 3px 0; }
+    .foot { margin-top: 12px; padding-top: 8px; font-size: 7.5px; }
+    a { color: inherit; text-decoration: none; }
   }
 </style>
 </head>
 <body>
-<div class="snow" id="snow"></div>
-
-<div class="wrap">
-
-  <header>
-    <div class="eyes">🎄 С наступающим 2027 🎄</div>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Праздничный план · 2027</div>
     <h1>Новогодняя закупка</h1>
-    <div class="sub">Оливье · Крабовый · Курица с ананасом · Селёдка под шубой · Горячее с картошкой и грибами</div>
-    <div class="meta">
-      <span>👥 <b>5 человек</b></span>
-      <span>⏳ стол на 2–3 дня</span>
-      <span>⚖ запас ×2</span>
-    </div>
+    <p>Список покупок на 5 человек — с ценами, количествами и чекбоксами. Полный план по целевым объёмам, не вычет из текущих корзин.</p>
+    <span class="pill">4 салата в двойном объёме · 10 бутылок газировки по 2 л</span>
   </header>
 
-  <div class="budget">
-    <div class="row"><span>Продукты</span><span>≈ 12 400 ₽</span></div>
-    <div class="row"><span>Добавки (рулетики, канапе, закуски, сладкое)</span><span>≈ 1 700 ₽</span></div>
-    <div class="row"><span>Добивка (игристое, вино, икра, нарезка)</span><span>≈ 6 800 ₽</span></div>
-    <div class="row"><span>Напитки (соки, минералка)</span><span>≈ 1 650 ₽</span></div>
-    <div class="row"><span>Алкоголь базовый (ром ×2 · мартини · балтика)</span><span>≈ 4 900 ₽</span></div>
-    <div class="row total"><span>Итого ≈ 27 450 ₽</span><span>лимит 25 000 ₽ · Москва</span></div>
-    <div class="bar"><i></i></div>
+  <section class="summary" aria-label="Итоги">
+    <div class="stat"><span class="label">Пятёрочка · основное</span><strong>11 640,41 ₽</strong></div>
+    <div class="stat"><span class="label">WineLab · алкоголь</span><strong>4 929,83 ₽</strong></div>
+    <div class="stat primary"><span class="label">Базовый расчёт</span><strong>16 570,24 ₽</strong></div>
+    <div class="stat optional"><span class="label">С 3 опциями</span><strong>17 095,20 ₽</strong></div>
+  </section>
+
+  <p class="notice"><strong>Коротко:</strong> опции (кетчуп, свежие огурцы и рис) вынесены отдельно и не входят в базовую сумму. Хлеб и гвоздика тоже не включены: хлеб покупается отдельно, цену гвоздики найти не удалось.</p>
+
+  <div class="store-head">
+    <div><h2>Пятёрочка / 5ka</h2><p>Еда, фрукты, напитки и бакалея · цены по сохранённому прайсу</p></div>
+    <span class="store-tag">42 позиции</span>
   </div>
 
-  <nav>
-    <a href="#pyaterochka">Пятёрочка</a>
-    <a href="#vinlab">ВинЛаб</a>
-    <a href="#na-stole">Что на столе</a>
-    <a href="#deti">Сладкое</a>
-    <a href="#utro">Утро 1-го</a>
-  </nav>
+  <div class="grid">
+    <section class="category">
+      <div class="category-head"><h3>Овощи, консервы и яйца</h3><div class="sub">1 971,79 ₽<small>подытог</small></div></div>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Картофель фасованный</strong><small>4 кг · 37,99 ₽/кг</small></span><span class="price">151,96 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Морковь</strong><small>1 кг · 38,99 ₽/кг</small></span><span class="price">38,99 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Свёкла</strong><small>1 кг · 41,99 ₽/кг</small></span><span class="price">41,99 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Лук репчатый</strong><small>0,5 кг · 59,99 ₽/кг</small></span><span class="price">30,00 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Шампиньоны Global Village</strong><small>2 × 400 г · 800 г — нижняя граница ориентира</small></span><span class="price">323,98 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Чеснок свежий + фермерский</strong><small>100 г + 1 шт. · две позиции</small></span><span class="price">159,98 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Огурцы-корнишоны маринованные</strong><small>Global Village · 1 банка, 580 мл</small></span><span class="price">199,99 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Горошек зелёный «Красная цена»</strong><small>2 банки</small></span><span class="price">99,98 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Кукуруза Global Village</strong><small>2 банки</small></span><span class="price">159,98 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Ананасы «Красная цена»</strong><small>2 банки</small></span><span class="price">259,98 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Оливки «Красная цена»</strong><small>1 банка</small></span><span class="price">129,99 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Яйца «Лето» С1</strong><small>3 × 10 шт. · всего 30 яиц</small></span><span class="price">374,97 ₽</span></label>
+    </section>
 
-  <!-- ================= ПЯТЁРОЧКА ================= -->
-  <section id="pyaterochka">
-    <div class="sec-head"><span class="ico">🛒</span><h2>Пятёрочка</h2><span class="tag">продукты</span></div>
-    <div class="cards">
+    <section class="category">
+      <div class="category-head"><h3>Мясо и рыба</h3><div class="sub">4 552,51 ₽<small>подытог</small></div></div>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Филе грудки «Петелинка»</strong><small>1,8 кг · 599,99 ₽/кг</small></span><span class="price">1 079,98 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Колбаса докторская «Рублёвский»</strong><small>2 × 400 г</small></span><span class="price">459,80 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Сельдь Fish House, филе-кусочки</strong><small>400 г</small></span><span class="price">239,99 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Форель «Русское Море»</strong><small>2 × 150 г · всего 300 г</small></span><span class="price">599,80 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Икра «Тунгутун»</strong><small>80 г · ближайшая упаковка к ориентиру 90 г</small></span><span class="price">1 499,00 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Грудинка «Ремит» + колбаса «Останкино»</strong><small>180 г + 100 г · всего 280 г вместо ориентира около 300 г</small></span><span class="price">325,98 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Наггетсы «Мираторг»</strong><small>250 г · ближайшая упаковка к ориентиру 300 г</small></span><span class="price">167,99 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Крабовые палочки «Красная цена»</strong><small>3 × 180 г · всего 540 г</small></span><span class="price">179,97 ₽</span></label>
+    </section>
 
-      <div class="card"><h3>Овощи / фрукты <span class="n">🟦 развес</span></h3>
-        <ul>
-          <li><span>Картофель</span><span class="q">7 кг</span></li>
-          <li><span>Морковь</span><span class="q">1,5 кг</span></li>
-          <li><span>Свёкла</span><span class="q">2,5 кг</span></li>
-          <li><span>Лук репчатый</span><span class="q">1 кг</span></li>
-          <li><span>Шампиньоны</span><span class="q">1,5 кг</span></li>
-          <li><span>Чеснок</span><span class="q">6 головок</span></li>
-          <li><span>Огурцы свежие</span><span class="q">6 шт.</span></li>
-        </ul>
-      </div>
+    <section class="category">
+      <div class="category-head"><h3>Молочные продукты и соусы</h3><div class="sub">1 337,93 ₽<small>подытог</small></div></div>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Сыр «Красная цена» Российский</strong><small>700 г · расчёт по цене за кг</small></span><span class="price">489,99 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Камамбер Premissimo</strong><small>125 г · ближайшая упаковка к ориентиру 150 г</small></span><span class="price">219,99 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Масло сливочное «Красная цена»</strong><small>180 г · ближайшая упаковка к 200 г</small></span><span class="price">112,99 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Сметана «Вологодская»</strong><small>200 г</small></span><span class="price">64,99 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Майонез «Слобода»</strong><small>3 × 550 мл · всего около 1,65 л</small></span><span class="price">449,97 ₽</span></label>
+    </section>
 
-      <div class="card"><h3>Фрукты на стол <span class="n">🍊</span></h3>
-        <ul>
-          <li><span>Мандарины</span><span class="q">3 кг</span></li>
-          <li><span>Киви</span><span class="q">4 шт.</span></li>
-          <li><span>Бананы</span><span class="q">6 шт.</span></li>
-          <li><span>Виноград</span><span class="q">1 кг</span></li>
-          <li><span>Лимон</span><span class="q">3 шт.</span></li>
-          <li><span>Апельсин</span><span class="q">1 шт.</span></li>
-          <li><span>Зелень (укроп/петрушка)</span><span class="q">3 пучка</span></li>
-        </ul>
-      </div>
+    <section class="category">
+      <div class="category-head"><h3>Сладкое и завтрак</h3><div class="sub">1 397,96 ₽<small>подытог</small></div></div>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Пирожное «Барни»</strong><small>1 коробка · 5 × 30 г</small></span><span class="price">136,99 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Пломбир «Вологодский»</strong><small>2 × 480 г · выбранный вариант с высокой ценой</small></span><span class="price">945,98 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Мёд «Вкус &amp; Польза»</strong><small>250 г · ближайшая упаковка к ориентиру 200 г</small></span><span class="price">314,99 ₽</span></label>
+    </section>
 
-      <div class="card"><h3>Консервация <span class="n">🥫</span></h3>
-        <ul>
-          <li><span>Горошек</span><span class="q">4 банки</span></li>
-          <li><span>Кукуруза</span><span class="q">4 банки</span></li>
-          <li><span>Огурцы маринованные</span><span class="q">3 банки</span></li>
-          <li><span>Ананас консерв.</span><span class="q">3 банки</span></li>
-          <li><span>Оливки/маслины</span><span class="q">2 банки</span></li>
-        </ul>
-      </div>
+    <section class="category">
+      <div class="category-head"><h3>Фрукты и зелень</h3><div class="sub">926,45 ₽<small>подытог</small></div></div>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Мандарины</strong><small>2 кг · верхняя граница ориентира · 199,99 ₽/кг</small></span><span class="price">399,98 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Киви спелое</strong><small>2 × 250 г · около 500 г</small></span><span class="price">199,98 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Бананы Global Village</strong><small>Около 0,5 кг · примерно 4 шт. · 179,99 ₽/кг</small></span><span class="price">90,00 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Виноград Тайфи</strong><small>0,5 кг · 229,99 ₽/кг</small></span><span class="price">115,00 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Апельсин</strong><small>Около 0,2 кг · оценка цены одного плода</small></span><span class="price">30,00 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Лимон</strong><small>Около 0,15 кг · оценка цены одного плода</small></span><span class="price">31,50 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Укроп и петрушка Global Village</strong><small>1 упаковка · 30 г</small></span><span class="price">59,99 ₽</span></label>
+    </section>
 
-      <div class="card"><h3>Молочное / яйца <span class="n">🥚</span></h3>
-        <ul>
-          <li><span>Яйца</span><span class="q">6 дес.</span></li>
-          <li><span>Сыр твёрдый</span><span class="q">1,2 кг</span></li>
-          <li><span>Камамбер / с плесенью</span><span class="q">150 г</span></li>
-          <li><span>Масло сливочное</span><span class="q">400 г</span></li>
-          <li><span>Сметана</span><span class="q">400 г</span></li>
-          <li><span>Майонез</span><span class="q">2 × 900 г</span></li>
-          <li><span>Мороженое</span><span class="q">3 шт.</span></li>
-        </ul>
-      </div>
+    <section class="category">
+      <div class="category-head"><h3>Напитки и бакалея</h3><div class="sub">1 453,77 ₽<small>подытог</small></div></div>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Газированный напиток Yes! Orange</strong><small>10 × 2 л · бюджетный вариант</small></span><span class="price">799,90 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Вода Societe Minerale, газированная</strong><small>4 × 1,5 л · цена в расчёте по предложению от 2 шт.</small></span><span class="price">179,92 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Сок «Сады Придонья» яблоко-виноград</strong><small>950 мл</small></span><span class="price">89,99 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Сок «Сады Придонья» яблочный</strong><small>Прямого отжима · 1 л</small></span><span class="price">99,99 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Масло подсолнечное «Селяночка»</strong><small>1 л · обычная цена одной бутылки</small></span><span class="price">156,99 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Чай чёрный «Принцесса Нури»</strong><small>25 пакетиков</small></span><span class="price">74,99 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Корица Dr. Bakers</strong><small>1 упаковка · 8 г</small></span><span class="price">51,99 ₽</span></label>
+    </section>
 
-      <div class="card"><h3>Мясо / рыба <span class="n">🥩</span></h3>
-        <ul>
-          <li><span>Куриное филе</span><span class="q">2,5 кг</span></li>
-          <li><span>Докторская колбаса</span><span class="q">1,5 кг</span></li>
-          <li><span>Нарезка мясная (карбонад)</span><span class="q">300 г</span></li>
-          <li><span>Сельдь солёная</span><span class="q">4 шт.</span></li>
-          <li><span>Форель слабосол.</span><span class="q">400 г</span></li>
-          <li><span>Красная икра</span><span class="q">90 г</span></li>
-          <li><span>Наггетсы куриные</span><span class="q">300 г</span></li>
-        </ul>
-      </div>
-
-      <div class="card"><h3>Бакалея / хлеб <span class="n">🍞</span></h3>
-        <ul>
-          <li><span>Рис</span><span class="q">600 г</span></li>
-          <li><span>Хлеб чёрный</span><span class="q">2 буханки</span></li>
-          <li><span>Багет</span><span class="q">3 шт.</span></li>
-          <li><span>Хлеб тостовый белый</span><span class="q">2 уп.</span></li>
-          <li><span>Тарталетки</span><span class="q">1 уп.</span></li>
-          <li><span>Шпажки</span><span class="q">1 уп.</span></li>
-          <li><span>Чипсы/начос + сухарики</span><span class="q">к пиву</span></li>
-        </ul>
-      </div>
-
-      <div class="card"><h3>Сладкое <span class="n">🍰</span></h3>
-        <ul>
-          <li><span>Торт</span><span class="q">1 шт.</span></li>
-          <li><span>Пирожные</span><span class="q">6 шт.</span></li>
-          <li><span>Конфеты ассорти</span><span class="q">1 кг</span></li>
-          <li><span>Шоколад</span><span class="q">2 плитки</span></li>
-          <li><span>Имбирные пряники</span><span class="q">1 уп.</span></li>
-          <li><span>Мёд</span><span class="q">200 г</span></li>
-          <li><span>Орехи грецкие</span><span class="q">200 г</span></li>
-        </ul>
-      </div>
-
-      <div class="card"><h3>Соусы / прочее <span class="n">🥫</span></h3>
-        <ul>
-          <li><span>Кетчуп</span><span class="q">1</span></li>
-          <li><span>Соевый соус</span><span class="q">1</span></li>
-          <li><span>Горчица · хрен</span><span class="q">по 1</span></li>
-          <li><span>Масло растительное</span><span class="q">1 бут.</span></li>
-          <li><span>Сок (в т.ч. виноградный 1 л на глинтвейн)</span><span class="q">3 уп.</span></li>
-          <li><span>Минералка</span><span class="q">4 бут.</span></li>
-          <li><span>Корица + гвоздика</span><span class="q">1 пак.</span></li>
-          <li><span>Какао / чай</span><span class="q">1 уп.</span></li>
-        </ul>
-      </div>
-
-      <div class="card"><h3>Газировка <span class="n">🥤 ровно 10</span></h3>
-        <ul>
-          <li><span>Газировка 2 л</span><span class="q">10 бутылок</span></li>
-        </ul>
-        <div class="subtotal">нельзя больше — ровно как просил</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ВИНЛАБ ================= -->
-  <section id="vinlab">
-    <div class="sec-head"><span class="ico">🍾</span><h2>ВинЛаб</h2><span class="tag">алкоголь</span></div>
-    <div class="cards">
-      <div class="card"><h3>Крепкое / тост <span class="n">🥃</span></h3>
-        <ul>
-          <li><span><strong>Ром Barcelo Gran Anejo Dark 0,7 л</strong></span><span class="q">2 шт.</span></li>
-          <li><span>Мартини Бьянко</span><span class="q">1 л</span></li>
-          <li><span>Игристое / шампанское</span><span class="q">1 бут.</span></li>
-          <li><span>Вино красное сухое</span><span class="q">1 бут.</span></li>
-        </ul>
-      </div>
-      <div class="card"><h3>Пиво <span class="n">🍺</span></h3>
-        <ul>
-          <li><span>Балтика 3 (банки)</span><span class="q">6 шт.</span></li>
-          <li><span>Второе: нефильтрованное / жигулёвское</span><span class="q">6 банок</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= НА СТОЛЕ ================= -->
-  <section id="na-stole">
-    <div class="sec-head"><span class="ico">🍽️</span><h2>Что на столе</h2><span class="tag">из этих продуктов</span></div>
-    <div class="cards two">
-      <div class="card"><h3>Салаты <span class="n">×2 запас</span></h3>
-        <ul class="check">
-          <li><span>Оливье</span></li>
-          <li><span>Крабовый (палочки + кукуруза)</span></li>
-          <li><span>Курица с ананасом</span></li>
-          <li><span>Селёдка под шубой</span></li>
-        </ul>
-      </div>
-      <div class="card"><h3>Горячее <span class="n">🔥</span></h3>
-        <ul class="check">
-          <li><span>Картошка с грибами и курицей</span></li>
-          <li><span>Куриные рулетики с сыром и чесноком</span></li>
-          <li><span>Наггетсы</span></li>
-        </ul>
-      </div>
-      <div class="card"><h3>Закуски <span class="n">🥟</span></h3>
-        <ul class="check">
-          <li><span>Намазка сыр-чеснок — в багетах и на канапе со шпажками</span></li>
-          <li><span>Бутерброды с красной рыбой (форель)</span></li>
-          <li><span>Бутерброды с икрой на тостах с маслом</span></li>
-          <li><span>Тарталетки с курицей и ананасом</span></li>
-          <li><span>Нарезка мясная + сырная тарелка (камамбер + твёрдый)</span></li>
-          <li><span>Оливки к мартини</span></li>
-        </ul>
-      </div>
-      <div class="card"><h3>Сладкое / фрукты <span class="n">🍬</span></h3>
-        <ul class="check">
-          <li><span>Торт · пирожные · мороженое</span></li>
-          <li><span>Конфеты · шоколад · пряники · мёд к чаю</span></li>
-          <li><span>Фруктовая тарелка: мандарины, киви, бананы, виноград</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= СЛАДКОЕ ================= -->
-  <section id="deti">
-    <div class="sec-head"><span class="ico">🍰</span><h2>Сладкое и перекус</h2><span class="n">5 человек</span></div>
-    <div class="cards">
-      <div class="card"><h3>Пить <span class="n">🥤</span></h3>
-        <ul class="check">
-          <li><span>Глинтвейн безалкогольный (сок виноградный + корица + гвоздика + апельсин)</span></li>
-          <li><span>Сок · какао утром</span></li>
-          <li><span>Газировка из общих 10 бутылок</span></li>
-        </ul>
-      </div>
-      <div class="card"><h3>Есть <span class="n">🍗</span></h3>
-        <ul class="check">
-          <li><span>Наггетсы — своё горячее</span></li>
-          <li><span>Пирожные — отдельный десерт, не торт</span></li>
-          <li><span>Фруктовая тарелка (мандарины, киви, бананы, виноград)</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= УТРО ================= -->
-  <section id="utro">
-    <div class="sec-head"><span class="ico">☀️</span><h2>Утро 1 января</h2><span class="tag">уже заложено</span></div>
-    <div class="cards">
-      <div class="card">
-        <ul class="check">
-          <li><span>Глазунья (яйца — 1 дес. отдельно)</span></li>
-          <li><span>Какао / чай</span></li>
-          <li><span>Мёд к блинам / оладьям / тостам</span></li>
-          <li><span>Орехи и остаток нарезки — на доедание салатов</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <div class="note">
-    <b>Резерв на кассе ≈ 500 ₽</b> — не трогаю намеренно: развес (картофель, грибы, филе), вес яиц к 31-му и пакет уводят итог в плюс-минус. Игристое открываем на бой курантов, вино — под картошку с грибами, пиво с чипсами — к «Балтике», камамбер — под мартини.
-    <br><br>Цены — Москва, декабрь 2025, верхняя граница (Пятёрочка: картофель мытый ~49 ₽/кг, яйца С0 ~159 ₽/дес., майонез оливковый ~134 ₽; ВинЛаб по карте). Точные — в приложении перед кассой, в декабре −20% на ром по карте и скидки на яйца/майонез. Итог по Москве выходит ~27 450 ₽ — над лимитом 25к: режь добивку (икра 90 г → 1 бут. вина убрать, чипсы не брать) — вернёт ~1 200 ₽, останется ~1 200 ₽ резерва.
+    <section class="category optional-card">
+      <div class="category-head"><h3>По желанию · не входят в базовую сумму</h3><div class="sub">+524,96 ₽<small>все 3 позиции</small></div></div>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Кетчуп «Красная цена», томатный</strong><small>230 г · если нужен к наггетсам</small></span><span class="price">64,99 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Огурцы длинные свежие</strong><small>2 шт. · опционально для крабового салата</small></span><span class="price">259,98 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Рис «Мистраль Кубань»</strong><small>1 пачка · 900 г · только если кладёте рис в крабовый салат</small></span><span class="price">199,99 ₽</span></label>
+      <div class="sumline"><span>С базовым списком 5ka и WineLab</span><strong>17 095,20 ₽</strong></div>
+    </section>
   </div>
 
-  <div class="footer">🎅 Составлено под стол: 4 салата · 2 горячих · закуски · сладкое · перекус · утро 1-го — и ровно 10 бутылок газировки по 2 л.</div>
-</div>
+  <div class="store-head" id="vinlab">
+    <div><h2>WineLab</h2><p>Алкогольные варианты для расчёта · выбранный пункт самовывоза: Москва, Ленинградский пр-т, 77к1</p></div>
+    <span class="store-tag" style="background:#faeded;color:#8d3b47">17 единиц</span>
+  </div>
+  <section class="category wine-card">
+    <div class="category-head"><h3>Подобранные варианты</h3><div class="sub">4 929,83 ₽<small>подытог WineLab</small></div></div>
+    <p class="wine-intro">Примерная бюджетная подборка: марки и объёмы в исходном плане были заданы не полностью. Отметка цены «макс. выгода» может зависеть от условий акции или программы лояльности.</p>
+    <div class="wine-grid">
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Ром Devil’s Island Blanco</strong><small>2 × 0,5 л · 749,99 ₽/бут.</small></span><span class="price">1 499,98 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Martini Bianco</strong><small>1 × 0,5 л</small></span><span class="price">799,99 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Игристое «Золотая Балка»</strong><small>Белое брют · 1 × 0,75 л</small></span><span class="price">529,99 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Вина Тамани</strong><small>Красное сухое · 1 × 0,7 л</small></span><span class="price">299,99 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Пиво Hollandia</strong><small>Светлое · 6 банок × 0,45 л · 89,99 ₽/банка</small></span><span class="price">539,94 ₽</span></label>
+      <label class="item"><input type="checkbox"><span class="item-main"><strong>Пиво Černovar</strong><small>Тёмное · 6 банок × 0,5 л · 209,99 ₽/банка</small></span><span class="price">1 259,94 ₽</span></label>
+    </div>
+  </section>
 
-<script>
-const c=document.getElementById("snow");
-for(let i=0;i<46;i++){
-  const s=document.createElement("span");
-  s.textContent="❄";
-  s.style.left=Math.random()*100+"vw";
-  s.style.fontSize=(8+Math.random()*18)+"px";
-  s.style.opacity=(.25+Math.random()*.6);
-  s.style.animationDuration=(7+Math.random()*14)+"s";
-  s.style.animationDelay=(Math.random()*9)+"s";
-  c.appendChild(s);
-}
-</script>
+  <div class="extra">
+    <section class="extra-box">
+      <h3>Не включено в расчёт</h3>
+      <p>□ Гвоздика — подходящая карточка и цена не найдены.</p>
+      <p>□ Хлеб, багет и тосты — по исходному плану покупаются отдельно.</p>
+    </section>
+    <section class="extra-box">
+      <h3>Примечание к суммам</h3>
+      <p>Весовые фрукты и овощи посчитаны приблизительно. WineLab — примерный выбор, остаток и цена могут измениться.</p>
+      <p>Список — офлайн-расчёт; товары не добавлялись в корзины, заказ не оформлялся.</p>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <strong>Дата сохранённого прайса:</strong> 22.09.2026. <strong>Базовый итог:</strong> 16 570,24 ₽; с тремя необязательными позициями — 17 095,20 ₽. Цены и наличие ориентировочные; количество в этом документе — план закупки, а не подтверждение текущего остатка в корзине.
+  </footer>
+</main>
 </body>
 </html>
